@@ -12,8 +12,15 @@ jobs:
       - uses: gradle/actions/setup-gradle@v5
         with:
           gradle-version: '8.7'
-      - run: |
-          cd "$(dirname "$(find . -name settings.gradle | head -1)")"
+      - name: Descomprimir y compilar
+        run: |
+          ls -R
+          for z in *.zip; do
+            if [ -f "$z" ]; then unzip -o "$z"; fi
+          done
+          f=$(find . -name settings.gradle | head -1)
+          if [ -z "$f" ]; then echo "NO SUBISTE EL ZIP"; exit 1; fi
+          cd "$(dirname "$f")"
           gradle assembleDebug
       - uses: actions/upload-artifact@v6
         with:
